@@ -1,0 +1,258 @@
+/* The portrait sets the palette: navy tailoring, soft white, and blue-grey. */
+:root {
+  --bg: #101e2c;
+  --surface: #172b3d;
+  --surface-raised: #20394e;
+  --text: #edf2f5;
+  --muted: #b6c9d8;
+  --accent: #acd6f0;
+  --accent-secondary: #6f9dbd;
+  --line: #adc9dd26;
+  --label-color: #c6d6e2;
+}
+body { background: var(--bg); }
+::selection { background: var(--accent); color: var(--bg); }
+.ambient-background {
+  background: linear-gradient(115deg, #101e2c 45%, #1b3246 100%);
+}
+.ambient-background::before { background: none; }
+.ambient-orb, .fire-embers { display: none; }
+.background-grid {
+  opacity: .3;
+  background-image: linear-gradient(#adc9dd0b 1px, transparent 1px),
+    linear-gradient(90deg, #adc9dd0b 1px, transparent 1px);
+  background-size: 100px 100px;
+}
+.site-header {
+  background: #101e2ced;
+  border-bottom-color: var(--line);
+}
+.brand { color: var(--text); letter-spacing: .025em; }
+.brand-caption { color: var(--muted); font-weight: 400; }
+.brand-symbol > span { color: var(--accent); }
+.entrance-header-note {
+  font: 13px/1.5 "Inter", sans-serif;
+  letter-spacing: 0;
+  color: #a9c0d2;
+}
+.entrance-header-note > span { background: var(--accent); box-shadow: none; }
+.header-contact, .skip-entrance {
+  border-color: #adc9dd45;
+  background: #adc9dd06;
+  color: #e1ebf2;
+}
+.header-contact:hover, .skip-entrance:hover {
+  background: #adc9dd12;
+  border-color: var(--accent);
+}
+.hero { column-gap: 64px; }
+.portfolio[data-entrance] .hero-intro {
+  font: 500 15px/1.5 "Inter", sans-serif;
+  letter-spacing: .01em;
+  color: var(--muted);
+}
+.portfolio[data-entrance] h1 {
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: 1.08;
+  color: var(--text);
+}
+.accent-word { color: #b5d0e1; }
+.title-dot { color: #b5d0e1; }
+.portfolio[data-entrance] .hero-description {
+  max-width: 490px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.availability {
+  border-color: #a5c9d938;
+  background: #a5c9d90a;
+  color: #d5e3ec;
+  padding: 8px 13px;
+}
+.availability > span { background: #9ac6b9; animation: none; box-shadow: none; }
+.hero-glass {
+  border-color: #adc9dd18;
+  border-radius: 22px;
+}
+.glass-corner { border-color: #adc9dd40; }
+.glass-reflection { background: linear-gradient(125deg, transparent 55%, #adc9dd03 55.1%, transparent 75%); }
+.glass-surface-label { display: none; }
+.portfolio .hero-tools { color: #d3e2ed; gap: 12px 20px; }
+.portfolio .hero-tools > span:first-child { color: #94aec2; }
+.hero-footer, .hero-footer .entrance-footer-note { color: #9fb6c7; border-color: var(--line); }
+.hero-footer .edition { color: #b6c9d8; background: transparent; }
+.hero-footer .tiny-star { color: #9fb6c7; }
+.hero-footer .status-light { background: var(--accent); box-shadow: none; }
+
+/* A light portrait surface picks up the photograph's background and shirt. */
+.hero-artwork--professional .portrait-composition {
+  width: 350px;
+  height: 458px;
+  transform: none;
+}
+.hero-artwork--professional .portrait-card {
+  padding: 12px 12px 0;
+  border: 1px solid #e8eff4;
+  border-radius: 120px 120px 18px 18px;
+  background: #edf2f5;
+  color: #183146;
+  box-shadow: 18px 18px 0 #adc9dd08, 0 20px 65px #06111c30;
+}
+.hero-artwork--professional .portrait-image-wrap {
+  background: #edf2f5;
+  border-radius: 108px 108px 6px 6px;
+}
+.hero-artwork--professional .portrait-image-wrap img {
+  filter: saturate(.85);
+  mix-blend-mode: multiply;
+  object-position: center 20%;
+}
+.portfolio[data-entrance] .hero-artwork--professional .portrait-card-bottom {
+  padding: 17px 9px 18px;
+  color: #183146;
+  font-size: 16px;
+  align-items: center;
+}
+.portfolio[data-entrance] .hero-artwork--professional .portrait-card-bottom small {
+  color: #4c6578;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+/* Keep the hammer entrance, with the same materials as the rest of the page. */
+.mjolnir-button { width: min(430px, 100%); filter: none; }
+.mjolnir-button::before { background: linear-gradient(115deg, #9bb8cd, #58778e66 55%, #9bb8cd); }
+.mjolnir-button::after { background: linear-gradient(110deg, #233b50, #172b3d 70%); }
+.mjolnir-button:hover { filter: drop-shadow(0 8px 16px #07121d30); }
+.mjolnir-button-copy > span { color: #b8cddb; font-family: "Inter", sans-serif; font-size: 12px; letter-spacing: .04em; }
+.mjolnir-button-copy strong { color: #edf2f5; font-weight: 500; }
+.mjolnir-button-copy small { color: #b8cddb; }
+.mjolnir-trigger { background: #adc9dd14; color: #cee3f1; border-color: #adc9dd45; }
+.mjolnir-button:hover .mjolnir-trigger { background: #adc9dd25; }
+.mjolnir-icon { filter: saturate(.35) drop-shadow(0 5px 8px #06111c55); }
+.hammer-orbit { border-color: #adc9dd30; background: #adc9dd06; box-shadow: none; }
+.hammer-rune { filter: drop-shadow(0 0 3px #b8d8ef55); }
+.hammer-pedestal { background: radial-gradient(ellipse, #adc9dd44, transparent 70%); }
+.hammer-spark { background: #adc9dd; box-shadow: none; }
+.entrance-instruction { color: #adc3d3; font: 12px/1.5 "Inter", sans-serif; letter-spacing: .04em; }
+.strike-hammer { filter: saturate(.35) drop-shadow(0 15px 25px #0008); }
+.shatter-caption { background: #172b3ded; border-color: #adc9dd45; color: #d5e3ec; }
+
+/* Shared treatment continues through the entire portfolio. */
+.chapter-heading .eyebrow, .chapter-heading-note { color: #b6c9d8; }
+.chapter h2 { font-weight: 500; letter-spacing: -.045em; }
+.chapter-copy > p:not(.eyebrow), .experience-list, .company-name { color: #b6c9d8; }
+.muted-heading { color: #a4bdcf; }
+.eyebrow { color: #a4c8e1; }
+.journey-thread { background: linear-gradient(transparent, #adc9dd26 5%, #adc9dd4d 50%, #adc9dd26 90%, transparent); }
+.chapter-node, .chapter[data-in-view="true"] .chapter-node {
+  background: #172b3d;
+  color: #b6c9d8;
+  border-color: #adc9dd45;
+  box-shadow: 0 0 0 7px var(--bg);
+}
+.visual-stage, .project-stage {
+  border-color: #adc9dd26;
+  background: #172b3d;
+  border-radius: 18px;
+  box-shadow: 0 18px 45px #06111c20;
+}
+.visual-stage::before { opacity: .35; }
+.stage-label, .stage-bottom { color: #a8bfd1; border-color: #adc9dd20; }
+.detail-pills > span, .project-stack > span, .skill-list button {
+  background: #adc9dd08;
+  border-color: #adc9dd30;
+  color: #c8d8e3;
+}
+.skill-list button:hover, .skill-list button:focus-visible,
+.skill-list button[aria-pressed="true"] {
+  background: #adc9dd1a;
+  border-color: #adc9dd80;
+  color: #eef5fa;
+}
+.experience-stats { border-color: #adc9dd26; }
+.experience-stats strong { color: #d5e6f1; }
+.work-heading {
+  background: #1c3347;
+  border-color: #adc9dd30;
+  border-radius: 18px;
+}
+.work-heading .eyebrow { color: #adc9dd; }
+.work-heading h2, .work-project-count strong { color: #edf2f5; }
+.work-heading h2 > span { color: #b6c9d8; }
+.work-heading-description, .work-project-count > span { color: #b6c9d8; }
+.work-project-count, .work-project-links { border-color: #adc9dd26; }
+.work-project-links a { background: #adc9dd06; border-color: #adc9dd30; color: #e1ebf2; }
+.work-project-links a:hover, .work-project-links a:focus-visible { background: #adc9dd15; border-color: #adc9dd80; }
+.work-link-number, .work-project-links svg { color: #adc9dd; }
+.education-card {
+  background: #20394e;
+  border-color: #adc9dd45;
+  color: #e1ebf2;
+  box-shadow: 0 18px 40px #06111c30;
+}
+.contact-section {
+  margin-top: 55px;
+  background: #1c3347;
+  border: 1px solid #adc9dd26;
+  border-radius: 28px;
+}
+.contact-section h2 { font-weight: 500; }
+.contact-section h2 > span { color: #b5d0e1; }
+.contact-section > p:not(.eyebrow), .contact-email, .contact-socials > a { color: #c3d3df; }
+.button-primary { background: #c0dced; color: #132b3e; border-radius: 8px; }
+.button-primary:hover { background: #e0edf5; }
+.site-footer { color: #a9c0d2; border-color: #adc9dd26; }
+.chapter-indicator { color: #9fb6c7; }
+
+@media (max-width: 1150px) {
+  .hero { column-gap: 30px; }
+  .hero-artwork--professional .portrait-composition { width: 310px; height: 410px; }
+}
+@media (max-width: 800px) {
+  .hero { column-gap: 22px; }
+  .hero-artwork--professional .portrait-composition { width: 260px; height: 350px; }
+  .hero-artwork--professional .portrait-card { border-radius: 90px 90px 16px 16px; }
+  .hero-artwork--professional .portrait-image-wrap { border-radius: 80px 80px 5px 5px; }
+  .chapter-node, .chapter[data-in-view="true"] .chapter-node { box-shadow: 0 0 0 4px var(--bg); }
+}
+@media (max-width: 600px) {
+  .work-heading {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+    /* Match the mobile chapter column to the right of the timeline. */
+    margin-inline-start: 31px;
+  }
+  .work-heading-description { margin-inline: auto; }
+  .work-project-count {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    border: 0;
+  }
+  .work-project-count strong { font-size: 32px; }
+  .portfolio[data-entrance] .hero-intro { font-size: 13px; }
+  .hero-artwork--professional .portrait-card { padding: 8px 8px 0; border-radius: 75px 75px 13px 13px; box-shadow: 10px 10px 0 #adc9dd08; }
+  .hero-artwork--professional .portrait-image-wrap { border-radius: 68px 68px 4px 4px; }
+  .portfolio[data-entrance] .hero-artwork--professional .portrait-card-bottom { padding: 10px 5px 12px; font-size: 14px; }
+  .portfolio[data-entrance] .hero-artwork--professional .portrait-card-bottom small { font-size: 12px; }
+  .mjolnir-button-copy > span { font-size: 12px; letter-spacing: .02em; }
+  .mjolnir-button-copy strong { font-size: 18px; }
+  .hero-glass { border-radius: 16px; }
+  .entrance-instruction { font-size: 12px; }
+  .contact-section { padding-inline: 16px; border-radius: 20px; }
+}
+@media (max-width: 360px) {
+  .work-project-links a { gap: 3px; padding-inline: 5px; }
+}
+@media (max-width: 600px) and (max-height: 740px) {
+  .portfolio[data-entrance] .hero-artwork--professional .portrait-card-bottom { padding: 7px 3px 9px; }
+}
+@media (max-width: 600px) and (max-height: 600px) {
+  .hero-artwork--professional .portrait-card { border-radius: 12px; }
+  .hero-artwork--professional .portrait-image-wrap { border-radius: 5px; }
+  .portfolio[data-entrance] .hero-artwork--professional .portrait-card-bottom { padding: 0; }
+}
