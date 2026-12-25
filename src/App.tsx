@@ -247,7 +247,12 @@ export function App() {
 
   return (
     <>
-      <div className="portfolio" ref={rootRef} data-entrance={entrance}>
+      <div
+        className="portfolio"
+        ref={rootRef}
+        data-entrance={entrance}
+        onDragStartCapture={(event) => event.preventDefault()}
+      >
         <a href="#main" className="skip-link">
           Skip to content
         </a>
@@ -256,15 +261,12 @@ export function App() {
         </div>
         <div className="reading-progress" aria-hidden="true" />
         <header className="site-header">
-          <a
-            className="brand"
-            href="#scene-hero"
-            aria-label="Sundareswaran, home"
-          >
+          <a className="brand" href="#scene-hero">
             <span>
               SUNDARESWARAN
               <span className="brand-caption">MOBILE APP DEVELOPER</span>
             </span>
+            <span className="sr-only">Home</span>
           </a>
           {revealed ? (
             <>
@@ -484,7 +486,7 @@ export function App() {
                 </div>
                 <nav className="work-project-links" aria-label="Explore selected projects">
                   {PORTFOLIO.projects.map((project, index) => (
-                    <a key={project.id} href={`#scene-${project.id}`} aria-label={`View ${project.name} project`}>
+                    <a key={project.id} href={`#scene-${project.id}`}>
                       <span className="work-link-number">0{index + 1}</span>
                       <span>{project.id === "emr" ? "EMR" : project.name}</span>
                       <ArrowUpRight size={17} aria-hidden="true" />

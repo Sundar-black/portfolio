@@ -638,7 +638,8 @@
     left: 5%;
   }
   .mini-phone {
-    right: 5%;
+    /* Leave room for the corners at the widest point of the 9deg tilt. */
+    right: max(5%, 26px);
     top: 28px;
     width: 156px;
     height: 308px;
