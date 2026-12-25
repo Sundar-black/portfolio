@@ -368,29 +368,9 @@ export function App() {
                 </div>
               </div>
               <HeroArtwork />
-              <div className="hero-footer">
-                <a href="#scene-about">
-                  <span className="scroll-cue">
-                    <ArrowDown size={14} />
-                  </span>{" "}
-                  SCROLL TO EXPLORE
-                </a>
-                <span>
-                  BASED IN TAMIL NADU, INDIA <span className="tiny-star">✳</span>
-                </span>
-                <span className="edition">PORTFOLIO / 2026</span>
-              </div>
             </section>
           )}
           <div id="portfolio-content" hidden={!revealed && !busy}>
-            <div className="chapter-heading section-shell">
-              <span className="eyebrow">
-                A LITTLE CONTEXT. A LOT OF CURIOSITY.
-              </span>
-              <span className="chapter-heading-note">
-                The person behind the pixels <ArrowDown size={15} />
-              </span>
-            </div>
             <div className="journey section-shell">
               <div className="journey-thread" aria-hidden="true">
                 <span />

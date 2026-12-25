@@ -1,3 +1,4 @@
+import { ChatArtwork } from "./ChatArtwork";
 import { type CSSProperties } from "react";
 import {
   Activity,
@@ -10,7 +11,6 @@ import {
   Database,
   Layers,
   MapPin,
-  MessageCircle,
   Navigation,
   Radio,
   ShieldCheck,
@@ -498,66 +498,6 @@ function AiArtwork() {
       <div className="stage-bottom">
         <span>ROLE-BASED. REAL-TIME. READY.</span>
         <span>PERSONAL PROJECT ↗</span>
-      </div>
-    </div>
-  );
-}
-function ChatArtwork() {
-  return (
-    <div
-      className="visual-stage project-stage chat-stage"
-      role="img"
-      aria-label="Chatviq animated conversation preview with delivered messages and typing indicator"
-    >
-      <div className="stage-label">
-        <span className="status-light" /> CHATVIQ{" "}
-        <span>CLOSER, IN REAL TIME</span>
-      </div>
-      <div className="chat-window">
-        <div className="chat-header">
-          <span className="chat-avatar">
-            S<span />
-          </span>
-          <div>
-            <strong>A little conversation</strong>
-            <small>Always connected</small>
-          </div>
-          <MessageCircle size={18} />
-        </div>
-        <div className="chat-messages">
-          <div className="chat-bubble bubble-one">
-            Great ideas start with a hello.<span>9:41</span>
-          </div>
-          <div className="chat-bubble bubble-two">
-            Then let’s build something great. ✨
-            <span>
-              9:41 <Check size={11} />
-              <Check size={11} />
-            </span>
-          </div>
-          <div className="chat-bubble bubble-three">
-            One message. Endless possibilities.<span>9:42</span>
-          </div>
-          <div className="typing-indicator">
-            <i />
-            <i />
-            <i />
-          </div>
-        </div>
-        <div className="chat-input">
-          <span>A connection away…</span>
-          <span>
-            <ArrowUpRight size={16} />
-          </span>
-        </div>
-      </div>
-      <div className="stage-bottom">
-        <span>
-          <ShieldCheck size={12} /> PERSISTENT CONVERSATIONS
-        </span>
-        <span>
-          <Radio size={12} /> INSTANT UPDATES
-        </span>
       </div>
     </div>
   );

@@ -67,10 +67,10 @@ export const PORTFOLIO = {
     {
       id: 'chatviq',
       name: 'CHATVIQ',
-      tagline: 'Real-Time Messaging',
+      tagline: 'Chat Automation',
       stack: ['Flutter', 'REST APIs', 'Firebase'],
       description:
-        'One-to-one chat, persistent conversation history, and instant push notifications.',
+        'Turn a single chat message into an automated workflow. Chatviq handles each step and confirms when the work is done.',
       accent: '#FFB800',
     },
     {
