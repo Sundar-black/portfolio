@@ -86,7 +86,7 @@ export const PORTFOLIO = {
   education: {
     degree: 'B.Tech, Artificial Intelligence and Data Science',
     institution: 'Erode Sengunthar Engineering College',
-    year: '2026',
+    graduated: 'March 2026',
   },
   contact: {
     email: 'sundarbaskar2411@gmail.com',

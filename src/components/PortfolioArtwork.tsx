@@ -38,28 +38,21 @@ function FlutterMark({ className = "" }: { className?: string }) {
 
 export function HeroArtwork() {
   return (
-    <div className="hero-artwork hero-artwork--professional">
-      <div className="portrait-composition">
-        <div className="portrait-card">
-          <div className="portrait-image-wrap">
-            <img
-              src="/me.png"
-              alt="Sundareswaran B, Flutter and mobile application developer"
-              width="1219"
-              height="1536"
-              loading="eager"
-            />
-          </div>
-          <div className="portrait-card-bottom">
-            <span>
-              Sundareswaran B<small>Flutter Developer</small>
-            </span>
-          </div>
-        </div>
+    <div className="hero-artwork">
+      <div className="sun-disc">
+        <span className="sun-orbit" aria-hidden="true" />
+        <img
+          src="/me.png"
+          alt="Sundareswaran B, Flutter and mobile application developer"
+          width="1219"
+          height="1536"
+          loading="eager"
+        />
       </div>
     </div>
   );
 }
+
 function PhoneStatus() {
   return (
     <div className="phone-status">

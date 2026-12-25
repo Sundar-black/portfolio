@@ -26,7 +26,7 @@ import {
   StackArtwork,
   WorkflowArtwork,
 } from "./components/PortfolioArtwork";
-import { GlassShatter, MjolnirButton } from "./components/MjolnirEntrance";
+import { GlassShatter, MjolnirButton, SunsetLandscape } from "./components/MjolnirEntrance";
 
 type EntrancePhase = "sealed" | "striking" | "shattering" | "open";
 
@@ -252,25 +252,7 @@ export function App() {
           Skip to content
         </a>
         <div className="ambient-background" aria-hidden="true">
-          <div className="ambient-orb orb-one" />
-          <div className="ambient-orb orb-two" />
-          <div className="background-grid" />
-          <div className="fire-embers">
-            {Array.from({ length: 14 }, (_, index) => (
-              <span
-                key={index}
-                className="fire-ember"
-                style={
-                  {
-                    "--ember-x": `${18 + ((index * 17) % 80)}%`,
-                    "--ember-delay": `${-index * 1.7}s`,
-                    "--ember-duration": `${10 + (index % 5) * 2}s`,
-                    "--ember-drift": `${(index % 2 ? 1 : -1) * (30 + index * 7)}px`,
-                  } as CSSProperties
-                }
-              />
-            ))}
-          </div>
+          {revealed && <SunsetLandscape />}
         </div>
         <div className="reading-progress" aria-hidden="true" />
         <header className="site-header">
@@ -279,9 +261,6 @@ export function App() {
             href="#scene-hero"
             aria-label="Sundareswaran, home"
           >
-            <span className="brand-symbol">
-              s<span>.</span>
-            </span>
             <span>
               SUNDARESWARAN
               <span className="brand-caption">MOBILE APP DEVELOPER</span>
@@ -328,9 +307,6 @@ export function App() {
             </>
           ) : (
             <>
-              <span className="entrance-header-note">
-                <span /> A little craft. A lot of possibility.
-              </span>
               <button
                 type="button"
                 className="skip-entrance"
@@ -343,30 +319,37 @@ export function App() {
           )}
         </header>
         <main id="main">
-          <section
-            id="scene-hero"
-            className="hero section-shell"
-            aria-labelledby="hero-title"
-          >
-            <div className="hero-copy">
-              <div className="availability">
-                <span /> Available for opportunities
+          {!revealed ? (
+            <section id="scene-hero" className="summit" aria-labelledby="hero-title">
+              <MjolnirButton onStrike={strikeGlass} disabled={busy} />
+            </section>
+          ) : (
+            <section
+              id="scene-hero"
+              className="hero section-shell"
+              aria-labelledby="hero-title"
+            >
+              <div className="hero-sky" aria-hidden="true">
+                <SunsetLandscape />
               </div>
-              <p className="eyebrow hero-intro">Hello, I’m Sundareswaran B</p>
-              <h1 id="hero-title">
-                Small screens.
-                <br />
-                Big{" "}
-                <span className="accent-word">
-                  possibilities<span className="title-dot">.</span>
-                </span>
-              </h1>
-              <p className="hero-description">
-                I turn ideas into thoughtful mobile experiences.
-                <br className="desktop-break" /> Flutter developer. Detail
-                enthusiast. Builder at heart.
-              </p>
-              {revealed ? (
+              <div className="hero-copy">
+                <div className="availability">
+                  <span /> Available for opportunities
+                </div>
+                <p className="eyebrow hero-intro">Hello, I’m Sundareswaran B</p>
+                <h1 id="hero-title">
+                  Small screens.
+                  <br />
+                  Big{" "}
+                  <span className="accent-word">
+                    possibilities<span className="title-dot">.</span>
+                  </span>
+                </h1>
+                <p className="hero-description">
+                  I turn ideas into thoughtful mobile experiences.
+                  <br className="desktop-break" /> Flutter developer. Detail
+                  enthusiast. Builder at heart.
+                </p>
                 <div className="hero-actions">
                   <a href="#scene-payanam" className="button button-primary">
                     Explore my work <ArrowUpRight size={18} />
@@ -375,56 +358,30 @@ export function App() {
                     A little about me <ArrowDown size={16} />
                   </a>
                 </div>
-              ) : (
-                <div className="entrance-action">
-                  <MjolnirButton onStrike={strikeGlass} disabled={busy} />
-                  <span className="entrance-instruction">
-                    ONE STRIKE. EVERYTHING OPENS.
+                <div className="hero-tools">
+                  <span>BUILT WITH PURPOSE</span>
+                  <span>
+                    <Code2 size={15} /> Flutter
                   </span>
+                  <span>Dart</span>
+                  <span>Firebase</span>
                 </div>
-              )}
-              <div className="hero-tools">
-                <span>BUILT WITH PURPOSE</span>
-                <span>
-                  <Code2 size={15} /> Flutter
-                </span>
-                <span>Dart</span>
-                <span>Firebase</span>
               </div>
-            </div>
-            <HeroArtwork />
-            {!revealed && (
-              <div className="hero-glass" aria-hidden="true">
-                <span className="glass-corner corner-tl" />
-                <span className="glass-corner corner-tr" />
-                <span className="glass-corner corner-bl" />
-                <span className="glass-corner corner-br" />
-                <div className="glass-reflection" />
-                <span className="glass-surface-label">
-                  SURFACE / 001 — BREAK TO EXPLORE
-                </span>
-              </div>
-            )}
-            <div className="hero-footer">
-              {revealed ? (
+              <HeroArtwork />
+              <div className="hero-footer">
                 <a href="#scene-about">
                   <span className="scroll-cue">
                     <ArrowDown size={14} />
                   </span>{" "}
                   SCROLL TO EXPLORE
                 </a>
-              ) : (
-                <span className="entrance-footer-note">
-                  <span className="status-light" /> YOUR NEXT CHAPTER IS ON THE
-                  OTHER SIDE.
+                <span>
+                  BASED IN TAMIL NADU, INDIA <span className="tiny-star">✳</span>
                 </span>
-              )}
-              <span>
-                BASED IN TAMIL NADU, INDIA <span className="tiny-star">✳</span>
-              </span>
-              <span className="edition">PORTFOLIO / 2026</span>
-            </div>
-          </section>
+                <span className="edition">PORTFOLIO / 2026</span>
+              </div>
+            </section>
+          )}
           <div id="portfolio-content" hidden={!revealed && !busy}>
             <div className="chapter-heading section-shell">
               <span className="eyebrow">
@@ -599,30 +556,30 @@ export function App() {
                     <div className="education-orbits" aria-hidden="true" />
                     <div className="education-card">
                       <GraduationCap size={38} strokeWidth={1.2} />
-                      <span>THE FOUNDATION</span>
+                      <span>DEGREE COMPLETED</span>
                       <strong>
-                        Always a<br />
-                        student.
+                        B.Tech<br />
+                        graduate
                       </strong>
                       <div>
-                        AI & DATA SCIENCE <span>’26</span>
+                        <span>{PORTFOLIO.education.graduated}</span>
                       </div>
                     </div>
                   </div>
                 }
               >
-                <p className="eyebrow">05 / STILL EXPLORING</p>
+                <p className="eyebrow">05 / EDUCATION</p>
                 <h2 id="title-education">
-                  Curiosity doesn’t
+                  From AI and data science
                   <br />
                   <span className="muted-heading">
-                    come with a finish line.
+                    to mobile development.
                   </span>
                 </h2>
                 <h3 className="degree">{PORTFOLIO.education.degree}</h3>
                 <p>{PORTFOLIO.education.institution}</p>
                 <span className="year-tag">
-                  CLASS OF {PORTFOLIO.education.year}
+                  Graduated in {PORTFOLIO.education.graduated}
                 </span>
               </Chapter>
             </div>
@@ -631,6 +588,7 @@ export function App() {
               className="contact-section section-shell"
               aria-labelledby="contact-title"
             >
+              <SunsetLandscape />
               <div className="contact-star" aria-hidden="true">
                 ✳
               </div>
@@ -713,7 +671,7 @@ export function App() {
           ? "Mjölnir is breaking the glass. Opening the portfolio. Press Escape to skip the animation."
           : unlocked
             ? "Portfolio unlocked. Explore About, experience, skills, and projects."
-            : "Welcome. Unleash Mjölnir to break the glass and reveal the portfolio, or select Skip intro."}
+            : "Welcome. Select Explore my portfolio to break the glass, or Skip intro to enter without the animation."}
       </p>
       {busy && (
         <GlassShatter

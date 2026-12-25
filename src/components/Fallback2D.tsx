@@ -88,7 +88,7 @@ export function Fallback2D() {
           <h2 className="font-display text-2xl font-bold text-[#54C5F8]">Education</h2>
           <p className="text-lg font-semibold text-white">{PORTFOLIO.education.degree}</p>
           <p className="text-slate-300">
-            {PORTFOLIO.education.institution} · {PORTFOLIO.education.year}
+            {PORTFOLIO.education.institution} · Graduated in {PORTFOLIO.education.graduated}
           </p>
         </section>
 

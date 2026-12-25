@@ -1,6 +1,6 @@
 import { useEffect, useRef, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { ArrowUpRight, Flame } from "lucide-react";
+import { ArrowRight, Zap } from "lucide-react";
 import "./mjolnir.css";
 
 export function Mjolnir({ className = "" }: { className?: string }) {
@@ -83,6 +83,47 @@ export function Mjolnir({ className = "" }: { className?: string }) {
   );
 }
 
+// Fixed silhouettes keep the landscape identical in the frozen impact frame.
+const ridges = ["#c36b70", "#8e485f", "#512e50", "#291d39", "#110f23"].map(
+  (fill, layer) => {
+    let d = "M0 800";
+    for (let x = 0; x <= 1440; x += 3) {
+      const u = x + 317 * layer;
+      const valley = Math.abs(x - 720) / 720;
+      const roughness = 37 * Math.sin(u / 76) + 21 * Math.sin(u / 32)
+        + 8 * Math.sin(u / 9) + 4 * Math.cos(u * 17);
+      const y = 364 + layer * 38 - valley * (130 - layer * 22) + roughness * (0.25 + valley);
+      d += `L${x} ${Math.round(y)}`;
+    }
+    return { fill, d: d + "L1440 800Z" };
+  },
+);
+
+// A repeatable night sky avoids moving stars when the entrance is replayed.
+const stars = Array.from({ length: 180 }, (_, i) => ({
+  x: (i * 137.51) % 1440,
+  y: (i * i * 3.71) % 315,
+  radius: 0.35 + (i % 7) * 0.12,
+}));
+
+export function SunsetLandscape() {
+  return (
+    <svg className="valley" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="#ffebca">
+        {stars.map(({ x, y, radius }, i) => (
+          <circle key={i} cx={x} cy={y} r={radius} opacity={1 - y / 350} />
+        ))}
+      </g>
+      <g fill="#321d38">
+        {[ [404, 266, 1], [432, 254, .65], [456, 272, .48], [999, 282, .75], [1019, 268, .5] ].map(([x, y, size]) => (
+          <path key={x} transform={`translate(${x} ${y}) scale(${size})`} d="M-12-4Q-4-4 0 0Q4-6 13-5Q4-3 0 4Q-4-2-12-4" />
+        ))}
+      </g>
+      {ridges.map(({ fill, d }) => <path key={fill} fill={fill} d={d} />)}
+    </svg>
+  );
+}
+
 export function MjolnirButton({
   onStrike,
   disabled,
@@ -91,32 +132,28 @@ export function MjolnirButton({
   disabled: boolean;
 }) {
   return (
-    <button
-      type="button"
-      className="mjolnir-button"
-      onClick={onStrike}
-      disabled={disabled}
-      aria-label="Explore my portfolio — shatter the glass and enter the portfolio"
-      aria-controls="portfolio-content"
-    >
-      <span className="mjolnir-icon-wrap">
-        <span className="hammer-orbit" />
-        <span className="hammer-pedestal" />
-        <Mjolnir className="mjolnir-icon" />
-        <span className="hammer-spark spark-a" />
-        <span className="hammer-spark spark-b" />
-      </span>
-      <span className="mjolnir-button-copy">
-        <span>
-          <Flame size={11} /> CRAFTED WITH PURPOSE
-        </span>
-        <strong>Explore my portfolio</strong>
-        <small>Thoughtful apps. Purposeful code.</small>
-      </span>
-      <span className="mjolnir-trigger" aria-hidden="true">
-        <ArrowUpRight size={19} />
-      </span>
-    </button>
+    <>
+      <SunsetLandscape />
+      <div className="summit-center">
+        <div className="sun-disc" aria-hidden="true">
+          <span className="sun-orbit" />
+          <Mjolnir className="sun-hammer" />
+        </div>
+        <p className="summit-welcome">Welcome, I’m</p>
+        <h1 id="hero-title">Sundareswaran B</h1>
+        <p className="summit-intro">I build mobile apps for Android and iOS with Flutter.</p>
+        <button
+          type="button"
+          className="mjolnir-button"
+          onClick={onStrike}
+          disabled={disabled}
+          aria-controls="portfolio-content"
+        >
+          <Zap size={17} fill="currentColor" /> Explore my portfolio
+          <ArrowRight size={18} />
+        </button>
+      </div>
+    </>
   );
 }
 
@@ -176,14 +213,6 @@ function freezeHero(source: HTMLDivElement, width: number, height: number) {
       "#portfolio-content, .site-footer, .chapter-indicator, .reading-progress, .skip-link, .gate-announcer",
     )
     .forEach((node) => node.remove());
-  // Preserve the exact pose of moving artwork in every glass fragment.
-  const moving =
-    ".portrait-contours, .floating-badge, .portrait-spark, .ambient-orb, .portrait-composition, .mjolnir-icon, .fire-ember";
-  const original = source.querySelectorAll<HTMLElement>(moving);
-  snapshot.querySelectorAll<HTMLElement>(moving).forEach((element, index) => {
-    element.style.transform = getComputedStyle(original[index]).transform;
-    element.style.opacity = getComputedStyle(original[index]).opacity;
-  });
   snapshot
     .querySelectorAll("[id]")
     .forEach((node) => node.removeAttribute("id"));
@@ -229,11 +258,11 @@ export function GlassShatter({
 
     const width = window.innerWidth;
     const height = window.innerHeight;
-    const impact = { x: width * 0.52, y: height * 0.46 };
-    const button = source.querySelector(".mjolnir-icon-wrap")?.getBoundingClientRect();
+    const impact = { x: width * 0.5, y: height * 0.48 };
+    const disc = source.querySelector(".sun-disc")?.getBoundingClientRect();
     const origin = {
-      x: button ? button.left + button.width / 2 : width * 0.3,
-      y: button ? button.top + button.height / 2 : height * 0.7,
+      x: disc ? disc.left + disc.width / 2 : width * 0.3,
+      y: disc ? disc.top + disc.height / 2 : height * 0.7,
     };
     const animations: Animation[] = [];
     let frame = 0;
@@ -312,8 +341,8 @@ export function GlassShatter({
     const strike = `translate(${impact.x - 90}px, ${impact.y - 66}px) rotate(-15deg)`;
     animate(hammer, [
       {
-        transform: `translate(${origin.x - 90}px, ${origin.y - 51}px) rotate(-24deg) scale(.5)`,
-        opacity: 0, offset: 0, easing: "ease-out",
+        transform: `translate(${origin.x - 90}px, ${origin.y - 66}px) rotate(28deg) scale(${(disc?.width ?? 180) / 180}) translateY(-46.5px)`,
+        opacity: 1, offset: 0, easing: "ease-out",
       },
       {
         transform: `translate(${origin.x - 75}px, ${origin.y - 120}px) rotate(-45deg) scale(.85)`,
@@ -413,9 +442,6 @@ export function GlassShatter({
       <div className="glass-impact-ring" />
       <div className="strike-hammer" ref={hammerRef}>
         <Mjolnir />
-      </div>
-      <div className="shatter-caption">
-        <span /> A LITTLE THUNDER. A WHOLE NEW WORLD.
       </div>
     </div>,
     document.body,
